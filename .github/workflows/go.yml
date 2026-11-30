@@ -28,7 +28,7 @@ jobs:
           go-version: stable
 
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v6
         with:
-          # .golangci.yml uses the v1 configuration format.
+          # .golangci.yml uses the v1 format; v6 is the last action major that runs golangci-lint v1.
           version: v1.64.8
