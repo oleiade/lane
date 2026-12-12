@@ -1,6 +1,7 @@
 package lane
 
 import (
+	"sync"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -659,5 +660,28 @@ func BenchmarkBoundDeque(b *testing.B) {
 
 	for i := 0; i < b.N; i++ {
 		deque.Prepend(i)
+	}
+}
+
+func TestBoundDequeFullConcurrent(t *testing.T) {
+	deque := NewBoundDeque[int](1)
+	start := make(chan struct{})
+	var wg sync.WaitGroup
+	wg.Add(1)
+	go func() {
+		defer wg.Done()
+		<-start
+		for i := 0; i < 100; i++ {
+			deque.Append(i)
+			deque.Shift()
+		}
+	}()
+	close(start)
+	for i := 0; i < 100; i++ {
+		_ = deque.Full()
+	}
+	wg.Wait()
+	if deque.Full() || !deque.Prepend(1) || !deque.Full() || deque.Append(2) {
+		t.Fatal("unexpected bounded deque capacity")
 	}
 }

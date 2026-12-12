@@ -166,6 +166,12 @@ func (d *BoundDeque[T]) Capacity() uint {
 
 // Full checks if the BoundDeque is full.
 func (d *BoundDeque[T]) Full() bool {
+	d.RLock()
+	defer d.RUnlock()
+	return d.fullLocked()
+}
+
+func (d *BoundDeque[T]) fullLocked() bool {
 	return d.container.Len() >= d.capacity
 }
 
@@ -175,7 +181,7 @@ func (d *BoundDeque[T]) Append(item T) bool {
 	d.Lock()
 	defer d.Unlock()
 
-	if d.Full() {
+	if d.fullLocked() {
 		return false
 	}
 
@@ -190,7 +196,7 @@ func (d *BoundDeque[T]) Prepend(item T) bool {
 	d.Lock()
 	defer d.Unlock()
 
-	if d.Full() {
+	if d.fullLocked() {
 		return false
 	}
 
