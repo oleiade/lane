@@ -396,3 +396,25 @@ func BenchmarkPriorityQueueEmpty(b *testing.B) {
 		pqueue.Empty()
 	}
 }
+
+func TestPriorityQueuePopClearsBackingSlot(t *testing.T) {
+	t.Parallel()
+
+	pq := NewMaxPriorityQueue[string, int]()
+	pq.Push("first", 1)
+	pq.Push("second", 2)
+
+	for _, want := range []struct {
+		value    string
+		priority int
+	}{{"second", 2}, {"first", 1}} {
+		backing := pq.items
+		value, priority, ok := pq.Pop()
+		if !ok || value != want.value || priority != want.priority {
+			t.Fatalf("Pop() = (%q, %d, %t), want (%q, %d, true)", value, priority, ok, want.value, want.priority)
+		}
+		if got := backing[len(backing)-1]; got != nil {
+			t.Errorf("vacated slot retains popped value %q", got.value)
+		}
+	}
+}

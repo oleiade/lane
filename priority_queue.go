@@ -86,6 +86,7 @@ func (pq *PriorityQueue[T, P]) Pop() (value T, priority P, ok bool) {
 
 	max := pq.items[1]
 	pq.exch(1, pq.size())
+	pq.items[pq.size()] = nil
 	pq.items = pq.items[0:pq.size()]
 	pq.itemCount--
 	pq.sink(1)
