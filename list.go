@@ -197,7 +197,7 @@ type Element[T any] struct {
 }
 
 // Next returns the next list element or nil.
-func (e *Element[T]) Next() *Element[T] { //nolint:revive
+func (e *Element[T]) Next() *Element[T] {
 	if p := e.next; e.list != nil && p != &e.list.root {
 		return p
 	}
@@ -206,7 +206,7 @@ func (e *Element[T]) Next() *Element[T] { //nolint:revive
 }
 
 // Prev returns the previous list element or nil.
-func (e *Element[T]) Prev() *Element[T] { //nolint:revive
+func (e *Element[T]) Prev() *Element[T] {
 	if p := e.prev; e.list != nil && p != &e.list.root {
 		return p
 	}
