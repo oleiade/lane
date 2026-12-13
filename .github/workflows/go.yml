@@ -13,6 +13,12 @@ jobs:
   go:
     uses: oleiade/ci/.github/workflows/go.yml@v1.0.0
 
+  # The minimum Go version from go.mod, which the previous workflow tested.
+  go-minimum:
+    uses: oleiade/ci/.github/workflows/go.yml@v1.0.0
+    with:
+      go-version: "1.18"
+
   lint:
     name: Lint
     runs-on: ubuntu-latest
