@@ -64,7 +64,7 @@ func (d *Deque[T]) Pop() (item T, ok bool) {
 		ok = true
 	}
 
-	return
+	return item, ok
 }
 
 // Shift removes and returns the front element of the Deque in *O(1)* time complexity.
@@ -78,7 +78,7 @@ func (d *Deque[T]) Shift() (item T, ok bool) {
 		ok = true
 	}
 
-	return
+	return item, ok
 }
 
 // First returns the first value stored in the Deque in *O(1)* time complexity.
@@ -92,7 +92,7 @@ func (d *Deque[T]) First() (item T, ok bool) {
 		ok = true
 	}
 
-	return
+	return item, ok
 }
 
 // Last returns the last value stored in the Deque in *O(1)* time complexity.
@@ -105,7 +105,7 @@ func (d *Deque[T]) Last() (item T, ok bool) {
 		ok = true
 	}
 
-	return
+	return item, ok
 }
 
 // Size returns the Deque's size.

@@ -15,6 +15,7 @@ import (
 // Every operation on PriorityQueues are goroutine-safe.
 type PriorityQueue[T any, P constraints.Ordered] struct {
 	sync.RWMutex
+
 	items      []*priorityQueueItem[T, P]
 	itemCount  uint
 	comparator func(lhs, rhs P) bool
@@ -81,20 +82,20 @@ func (pq *PriorityQueue[T, P]) Pop() (value T, priority P, ok bool) {
 
 	if pq.size() < 1 {
 		ok = false
-		return
+		return value, priority, ok
 	}
 
-	max := pq.items[1]
+	top := pq.items[1]
 	pq.exch(1, pq.size())
 	pq.items = pq.items[0:pq.size()]
 	pq.itemCount--
 	pq.sink(1)
 
-	value = max.value
-	priority = max.priority
+	value = top.value
+	priority = top.priority
 	ok = true
 
-	return
+	return value, priority, ok
 }
 
 // Head returns the highest or lowest priority item (depending on
@@ -106,14 +107,14 @@ func (pq *PriorityQueue[T, P]) Head() (value T, priority P, ok bool) {
 
 	if pq.size() < 1 {
 		ok = false
-		return
+		return value, priority, ok
 	}
 
 	value = pq.items[1].value
 	priority = pq.items[1].priority
 	ok = true
 
-	return
+	return value, priority, ok
 }
 
 // Size returns the number of elements present in the PriorityQueue.
