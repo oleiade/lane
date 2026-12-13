@@ -5,6 +5,7 @@ linters:
     - decorder
     - err113
     - exhaustruct
+    - exhaustruct_v5
     - gochecknoinits
     - gocyclo
     - godot
