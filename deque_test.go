@@ -664,6 +664,7 @@ func BenchmarkBoundDeque(b *testing.B) {
 }
 
 func TestBoundDequeFullConcurrent(t *testing.T) {
+	t.Parallel()
 	deque := NewBoundDeque[int](1)
 	start := make(chan struct{})
 	var wg sync.WaitGroup
